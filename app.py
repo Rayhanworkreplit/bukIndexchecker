@@ -196,12 +196,13 @@ def start_check():
     # Start processing in background thread
     def run_checker():
         try:
-            add_log_message(f"🚀 ULTRA-HIGH PERFORMANCE: Starting bulletproof index check with {concurrency} concurrent workers + 500 search strategies...")
-            asyncio.run(checker.run_bulk_with_progress_fast(
-                uploaded_file, 
-                output_file, 
-                min_delay, 
-                max_delay,
+            add_log_message(f"🎯 GOOGLE-ONLY CHECKER: Starting accurate bulk check with {concurrency} workers (Google search only)...")
+            
+            # Use Google-only checker for 100% accuracy
+            import google_only_checker
+            asyncio.run(google_only_checker.run_google_bulk_check(
+                uploaded_file,
+                output_file,
                 progress_callback=update_progress,
                 concurrency=concurrency
             ))

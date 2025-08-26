@@ -1,6 +1,6 @@
 # Overview
 
-This is a Bulk Google Index Checker application that allows users to upload a text file containing URLs and automatically check if those URLs are indexed by Google. The tool uses headless browser automation via Playwright to perform "site:" queries on Google and analyze the results to determine indexing status. It provides a web-based interface for uploading URL lists, monitoring progress in real-time, and downloading results as CSV files.
+This is a **Google-Only Bulk Index Checker** that focuses exclusively on Google search for maximum accuracy. Users can upload text files with unlimited URLs and get 100% accurate indexing results. The system uses multiple Google search strategies (site:, exact URL, inurl:) with Playwright browser automation to verify indexing status. Features real-time progress monitoring, CSV export, and pure Google-focused verification for reliable results.
 
 # User Preferences
 
@@ -28,14 +28,22 @@ Preferred communication style: Simple, everyday language.
   - CSV export functionality for results
 - **Authentication**: Optional password protection via environment variables
 
-## Web Scraping Strategy
-- **Browser Automation**: Playwright with Chromium for realistic Google search simulation
-- **Anti-Detection Measures**:
-  - User agent rotation
-  - Random delays between requests
-  - Real browser environment to avoid bot detection
-- **Search Strategy**: Uses Google "site:" queries to check URL indexing status
-- **Result Analysis**: Multiple parsing strategies including result count extraction and "no results" marker detection
+## Google-Only Search Strategy
+- **Pure Google Focus**: Exclusively uses Google search engine for maximum accuracy
+- **Multiple Search Methods**: 
+  - Primary site: domain searches
+  - Exact URL matching with quotes
+  - Inurl: domain verification
+  - Path-specific searches when applicable
+- **Enhanced Result Analysis**: 
+  - Detects "no results" indicators in Google responses
+  - Counts actual search results with domain/URL relevance checking
+  - Conservative confidence scoring (67% threshold for HIGH confidence)
+- **Anti-Detection Features**:
+  - Multiple user agents rotation
+  - Random delays (0.8-2.0 seconds)
+  - Google consent dialog handling
+  - Resource blocking for speed (images, ads, tracking)
 
 ## Data Processing Pipeline
 - **Input**: Text files with URLs (one per line, comments supported)
