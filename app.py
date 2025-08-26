@@ -198,14 +198,14 @@ def start_check():
         try:
             add_log_message(f"🎯 GOOGLE-ONLY CHECKER: Starting accurate bulk check with {concurrency} workers (Google search only)...")
             
-            # Use Google-only checker for 100% accuracy
-            import google_only_checker
-            asyncio.run(google_only_checker.run_google_bulk_check(
+            # Use simple Google-only checker for maximum compatibility
+            import simple_google_checker
+            simple_google_checker.run_simple_google_bulk_check(
                 uploaded_file,
                 output_file,
                 progress_callback=update_progress,
                 concurrency=concurrency
-            ))
+            )
             processing_status['running'] = False
             add_log_message("Index check completed successfully!")
         except Exception as e:
