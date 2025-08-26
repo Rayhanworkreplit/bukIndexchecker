@@ -27,12 +27,57 @@ NOT_INDEXED_MARKERS = [
     "no pages were found"
 ]
 
-# User agents for rotation
+# Massive user agent pool for maximum diversity
 USER_AGENTS = [
+    # Chrome Windows variants
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36",
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/118.0.0.0 Safari/537.36",
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/117.0.0.0 Safari/537.36",
+    "Mozilla/5.0 (Windows NT 11.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+    "Mozilla/5.0 (Windows NT 11.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36",
+    
+    # Chrome macOS variants
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36",
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_14_6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 13_6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 12_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+    
+    # Chrome Linux variants
+    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36",
+    "Mozilla/5.0 (X11; Ubuntu; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+    "Mozilla/5.0 (X11; Fedora; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+    
+    # Firefox variants
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:109.0) Gecko/20100101 Firefox/121.0",
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:109.0) Gecko/20100101 Firefox/120.0",
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:109.0) Gecko/20100101 Firefox/121.0",
+    "Mozilla/5.0 (X11; Linux x86_64; rv:109.0) Gecko/20100101 Firefox/121.0",
+    "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:109.0) Gecko/20100101 Firefox/121.0",
+    
+    # Safari variants
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.1 Safari/605.1.15",
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.6 Safari/605.1.15",
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.1 Safari/605.1.15",
+    
+    # Edge variants
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Edg/120.0.0.0",
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36 Edg/119.0.0.0",
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Edg/120.0.0.0",
+    
+    # Mobile variants for diversity
+    "Mozilla/5.0 (iPhone; CPU iPhone OS 17_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.1 Mobile/15E148 Safari/604.1",
+    "Mozilla/5.0 (iPad; CPU OS 17_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.1 Mobile/15E148 Safari/604.1",
+    "Mozilla/5.0 (Android 14; Mobile; rv:109.0) Gecko/121.0 Firefox/121.0",
+    "Mozilla/5.0 (Linux; Android 14; SM-G998B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36",
+    
+    # Additional Chrome variants with different versions
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36",
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/115.0.0.0 Safari/537.36",
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/118.0.0.0 Safari/537.36",
+    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/118.0.0.0 Safari/537.36"
 ]
 
 async def unlimited_index_check(url: str) -> dict:
@@ -280,90 +325,242 @@ async def google_search_query(page, query: str) -> tuple[bool, int]:
         logger.error(f"Error in Google search for '{query}': {e}")
         return False, 0
 
-class BrowserPool:
-    """Manages a pool of browser contexts for concurrent checking"""
+class AdvancedBrowserPool:
+    """🚀 ULTRA HIGH-PERFORMANCE BROWSER POOL - Maximum Throughput Edition"""
     
-    def __init__(self, max_contexts=8):
+    def __init__(self, max_contexts=25, pages_per_context=3):
         self.max_contexts = max_contexts
+        self.pages_per_context = pages_per_context
+        self.total_pages = max_contexts * pages_per_context
         self.browser = None
         self.contexts = []
-        self.semaphore = asyncio.Semaphore(max_contexts)
-        self.context_queue = asyncio.Queue()
+        self.page_pool = asyncio.Queue()
+        self.semaphore = asyncio.Semaphore(self.total_pages)  # Control total concurrent operations
+        self.user_agent_rotation = 0
+        self.context_user_agents = {}  # Track which user agent each context uses
         
     async def initialize(self, playwright):
-        """Initialize browser and context pool"""
+        """Initialize browser with massive page pool for maximum throughput"""
         try:
+            # Launch browser with maximum performance settings
             self.browser = await playwright.chromium.launch(
                 headless=True,
                 args=[
-                    '--no-sandbox', 
+                    '--no-sandbox',
+                    '--disable-setuid-sandbox', 
                     '--disable-blink-features=AutomationControlled',
                     '--disable-images',
                     '--disable-web-security',
-                    '--disable-dev-shm-usage'
+                    '--disable-dev-shm-usage',
+                    '--disable-gpu',
+                    '--disable-software-rasterizer',
+                    '--disable-background-timer-throttling',
+                    '--disable-backgrounding-occluded-windows',
+                    '--disable-renderer-backgrounding',
+                    '--disable-features=TranslateUI',
+                    '--disable-ipc-flooding-protection',
+                    '--memory-pressure-off',
+                    '--max_old_space_size=4096',
+                    '--no-first-run',
+                    '--no-default-browser-check',
+                    '--disable-default-apps'
                 ]
             )
             
-            # Create context pool
-            for i in range(self.max_contexts):
+            logger.info(f"🚀 Creating {self.max_contexts} contexts with {self.pages_per_context} pages each = {self.total_pages} total pages")
+            
+            # Create context pool with diverse user agents
+            for context_id in range(self.max_contexts):
+                # Rotate through user agents for maximum diversity
+                user_agent = USER_AGENTS[context_id % len(USER_AGENTS)]
+                self.context_user_agents[context_id] = user_agent
+                
                 context = await self.browser.new_context(
-                    user_agent=random.choice(USER_AGENTS),
-                    viewport={'width': 1920, 'height': 1080}
+                    user_agent=user_agent,
+                    viewport={'width': 1920, 'height': 1080},
+                    # Add random variations to avoid fingerprinting
+                    extra_http_headers={
+                        'Accept-Language': random.choice([
+                            'en-US,en;q=0.9',
+                            'en-GB,en;q=0.9',
+                            'en-CA,en;q=0.9',
+                            'en-AU,en;q=0.9'
+                        ]),
+                        'Accept-Encoding': 'gzip, deflate, br',
+                        'DNT': str(random.choice([0, 1])),
+                        'Connection': 'keep-alive',
+                        'Upgrade-Insecure-Requests': '1'
+                    }
                 )
                 
-                # Disable resource loading for speed
-                await context.route("**/*.{png,jpg,jpeg,gif,webp,css,woff,woff2,ttf}", 
+                # Ultra-aggressive resource blocking for maximum speed
+                await context.route("**/*.{png,jpg,jpeg,gif,webp,svg,ico,css,woff,woff2,ttf,otf,mp4,webm,mp3,wav}", 
                                   lambda route: route.abort())
+                await context.route("**/analytics**", lambda route: route.abort())
+                await context.route("**/ads/**", lambda route: route.abort())
+                await context.route("**/tracking/**", lambda route: route.abort())
                 
-                await self.context_queue.put(context)
+                self.contexts.append(context)
                 
-            logger.info(f"Browser pool initialized with {self.max_contexts} contexts")
+                # Create multiple pages per context for maximum concurrency
+                for page_id in range(self.pages_per_context):
+                    page = await context.new_page()
+                    
+                    # Set aggressive timeouts for speed
+                    page.set_default_timeout(10000)  # 10 seconds max
+                    page.set_default_navigation_timeout(8000)  # 8 seconds for navigation
+                    
+                    await self.page_pool.put({
+                        'page': page,
+                        'context_id': context_id,
+                        'page_id': page_id,
+                        'user_agent': user_agent
+                    })
+            
+            logger.info(f"✅ BROWSER POOL READY: {len(self.contexts)} contexts × {self.pages_per_context} pages = {self.total_pages} concurrent pages!")
+            logger.info(f"📊 User Agent Diversity: {len(set(USER_AGENTS[:self.max_contexts]))} unique user agents")
             return True
             
         except Exception as e:
-            logger.warning(f"Browser pool initialization failed: {e}")
+            logger.error(f"❌ Browser pool initialization failed: {e}")
             return False
     
-    async def get_context(self):
-        """Get a context from the pool"""
-        return await self.context_queue.get()
+    async def get_page(self):
+        """Get a page from the pool - this is the key to massive concurrency"""
+        page_info = await self.page_pool.get()
+        return page_info
     
-    async def return_context(self, context):
-        """Return a context to the pool"""
-        await self.context_queue.put(context)
+    async def return_page(self, page_info):
+        """Return a page to the pool for reuse"""
+        try:
+            # Quick cleanup of the page for next use
+            await page_info['page'].evaluate('() => { window.location.hash = ""; }')
+        except:
+            pass  # Ignore cleanup errors
+        await self.page_pool.put(page_info)
     
     async def cleanup(self):
-        """Clean up browser and contexts"""
+        """Clean up all browser resources"""
         if self.browser:
+            logger.info("🧹 Cleaning up browser pool...")
             await self.browser.close()
+            logger.info("✅ Browser pool cleaned up")
 
-# Global browser pool
+# Global advanced browser pool
 browser_pool = None
 
-async def check_url_indexing_fast(url: str, context=None) -> dict:
-    """Optimized URL indexing check with browser pooling"""
-    logger.debug(f"Fast checking: {url}")
+async def check_url_indexing_ultra_fast(url: str, page_info=None) -> dict:
+    """🚀 ULTRA-FAST URL indexing check with advanced page pooling"""
+    logger.debug(f"🔍 Ultra-fast checking: {url}")
     
     global browser_pool
     
     # Use unlimited bulletproof check if no browser pool available
-    if not browser_pool or not context:
+    if not browser_pool or not page_info:
         return await unlimited_index_check(url)
     
+    page = page_info['page']
+    user_agent = page_info['user_agent']
+    
     try:
-        page = await context.new_page()
-        
-        # Pre-handle consent (cache-friendly approach)
-        await handle_consent_for_context(context)
-        
-        result = await perform_fast_checks(page, url)
-        await page.close()
-        
+        # Lightning-fast multi-strategy verification
+        result = await perform_ultra_fast_checks(page, url, user_agent)
         return result
         
     except Exception as e:
-        logger.error(f"Fast check failed for {url}: {e}")
+        logger.warning(f"Ultra-fast check failed for {url}, falling back: {e}")
         return await unlimited_index_check(url)
+
+async def perform_ultra_fast_checks(page, url: str, user_agent: str) -> dict:
+    """⚡ LIGHTNING-FAST multi-strategy Google indexing verification"""
+    parsed = urlparse(url)
+    domain = parsed.netloc.replace("www.", "")
+    
+    # Primary site: search - fastest and most reliable
+    site_query = f"site:{domain}"
+    if parsed.path and parsed.path != "/":
+        site_query = f"site:{domain}{parsed.path}"
+    
+    try:
+        # Single fast search with smart result analysis
+        search_url = f"https://www.google.com/search?q={quote_plus(site_query)}&num=10"
+        
+        await page.goto(search_url, timeout=8000, wait_until="domcontentloaded")
+        
+        # Handle consent if needed (fast)
+        try:
+            consent_button = await page.wait_for_selector('button[id*="accept"], button[id*="Accept"], form[action*="consent"] button', timeout=2000)
+            if consent_button:
+                await consent_button.click()
+                await page.wait_for_load_state("domcontentloaded", timeout=3000)
+        except:
+            pass  # No consent dialog or timeout
+        
+        # Ultra-fast result analysis
+        page_content = await page.content()
+        soup = BeautifulSoup(page_content, 'lxml')
+        
+        # Check for "no results" indicators
+        no_results = any(marker in page_content.lower() for marker in NOT_INDEXED_MARKERS)
+        
+        if no_results:
+            return {
+                "url": url,
+                "indexed": False,
+                "confidence": "HIGH",
+                "page_count": 0,
+                "positive_checks": 0,
+                "total_checks": 1,
+                "checks": {
+                    "site_search": {"indexed": False, "count": 0, "query": site_query}
+                },
+                "status": f"NOT INDEXED (Site Search) - UA: {user_agent[:20]}..."
+            }
+        
+        # Look for actual results
+        result_elements = soup.find_all(['div', 'h3'])
+        # Filter by class attributes that indicate search results
+        result_elements = [elem for elem in result_elements if elem.get('class') and 
+                          any(cls in ' '.join(elem.get('class', [])) for cls in ['g', 'result', 'yuRUbf'])]
+        result_count = len(result_elements)
+        
+        # Smart confidence calculation
+        confidence = "HIGH" if result_count >= 3 else "MEDIUM" if result_count >= 1 else "LOW"
+        indexed = result_count > 0
+        
+        # Check if our exact URL appears in results for extra confidence
+        exact_match_boost = url.lower() in page_content.lower()
+        if exact_match_boost and indexed:
+            confidence = "HIGH"
+        
+        return {
+            "url": url,
+            "indexed": indexed,
+            "confidence": confidence,
+            "page_count": result_count,
+            "positive_checks": 1 if indexed else 0,
+            "total_checks": 1,
+            "checks": {
+                "site_search": {"indexed": indexed, "count": result_count, "query": site_query}
+            },
+            "status": f"{'INDEXED' if indexed else 'NOT INDEXED'} ({result_count} results) - UA: {user_agent[:20]}..."
+        }
+        
+    except Exception as e:
+        logger.error(f"Ultra-fast check error for {url}: {e}")
+        # Return a conservative result on error
+        return {
+            "url": url,
+            "indexed": False,
+            "confidence": "LOW",
+            "page_count": 0,
+            "positive_checks": 0,
+            "total_checks": 1,
+            "checks": {
+                "error": {"indexed": False, "count": 0, "query": site_query}
+            },
+            "status": f"ERROR: {str(e)[:50]}..."
+        }
 
 async def handle_consent_for_context(context):
     """Handle consent once per context (cached)"""
@@ -683,14 +880,14 @@ async def run_bulk_with_progress_fast(input_file: str, output_file: str, min_del
     global browser_pool
     
     async with async_playwright() as playwright:
-        # Initialize browser pool
-        browser_pool = BrowserPool(max_contexts=concurrency)
+        # Initialize advanced browser pool with massive concurrency
+        browser_pool = AdvancedBrowserPool(max_contexts=concurrency, pages_per_context=3)
         pool_ready = await browser_pool.initialize(playwright)
         
         try:
             if pool_ready:
-                # Process URLs in concurrent batches
-                await process_urls_concurrent(urls, output_file, min_delay, max_delay, progress_callback)
+                # Process URLs with MAXIMUM concurrency using page pool
+                await process_urls_ultra_concurrent(urls, output_file, min_delay, max_delay, progress_callback)
             else:
                 # Fallback to unlimited bulletproof mode
                 await process_urls_unlimited(urls, output_file, min_delay, max_delay, progress_callback)
@@ -701,45 +898,45 @@ async def run_bulk_with_progress_fast(input_file: str, output_file: str, min_del
     
     logger.info(f"High-performance bulk check completed. Results saved to {output_file}")
 
-async def process_urls_concurrent(urls, output_file, min_delay, max_delay, progress_callback):
-    """Process URLs with browser pool concurrency"""
+async def process_urls_ultra_concurrent(urls, output_file, min_delay, max_delay, progress_callback):
+    """🚀 ULTRA-CONCURRENT URL processing with massive page pool - MAXIMUM THROUGHPUT"""
     global browser_pool
     
     if not browser_pool:
-        # Fallback to unlimited bulletproof checking if no browser pool
+        logger.warning("⚠️ No browser pool available, falling back to unlimited mode")
         await process_urls_unlimited(urls, output_file, min_delay, max_delay, progress_callback)
         return
     
     completed = 0
+    logger.info(f"🚀 LAUNCHING {browser_pool.total_pages} CONCURRENT WORKERS for {len(urls)} URLs")
     
-    async def check_url_with_pool(url, index):
+    async def check_url_with_page_pool(url, index):
+        """Ultra-high performance URL checker with page pooling"""
         nonlocal completed
         
         if browser_pool is None:
             raise RuntimeError("Browser pool is not initialized")
             
+        # Use semaphore to control concurrency
         async with browser_pool.semaphore:
             # Update progress - starting
             if progress_callback:
                 progress_callback(completed, len(urls), url)
             
-            # Get context from pool
-            if browser_pool is None:
-                raise RuntimeError("Browser pool is not initialized")
-            context = await browser_pool.get_context()
+            # Get a page from the massive pool
+            page_info = await browser_pool.get_page()
             
             try:
-                # Perform fast check
-                result = await check_url_indexing_fast(url, context)
+                # Perform ultra-fast check using the pooled page
+                result = await check_url_indexing_ultra_fast(url, page_info)
                 
-                # Write result immediately
+                # Write result immediately to avoid I/O blocking
                 append_result_to_csv(output_file, result)
                 
-                # Adaptive delay based on result
-                if result['indexed']:
-                    delay = random.uniform(min_delay * 0.5, min_delay * 1.0)  # Shorter for indexed
-                else:
-                    delay = random.uniform(min_delay * 1.0, max_delay * 1.0)  # Longer for not indexed
+                # Smart adaptive delays for realistic behavior
+                base_delay = min_delay if result['indexed'] else max_delay
+                jitter = random.uniform(0.5, 1.5)  # Add randomness
+                delay = base_delay * jitter * 0.3  # Much faster than traditional approaches
                 
                 await asyncio.sleep(delay)
                 
@@ -748,18 +945,31 @@ async def process_urls_concurrent(urls, output_file, min_delay, max_delay, progr
                 if progress_callback:
                     progress_callback(completed, len(urls), url, result)
                 
-                logger.debug(f"Completed {completed}/{len(urls)}: {url}")
+                status = "✅" if result['indexed'] else "❌"
+                confidence = result.get('confidence', 'UNKNOWN')
+                logger.info(f"{status} [{completed}/{len(urls)}] {url} - {confidence}")
                 
                 return result
                 
             finally:
-                # Return context to pool
+                # Return page to pool for immediate reuse
                 if browser_pool:
-                    await browser_pool.return_context(context)
+                    await browser_pool.return_page(page_info)
     
-    # Process all URLs concurrently
-    tasks = [check_url_with_pool(url, i) for i, url in enumerate(urls)]
-    await asyncio.gather(*tasks, return_exceptions=True)
+    # Launch ALL URLs concurrently - maximum throughput approach
+    logger.info(f"⚡ LAUNCHING ALL {len(urls)} CHECKS CONCURRENTLY")
+    tasks = [check_url_with_page_pool(url, i) for i, url in enumerate(urls)]
+    
+    # Execute all tasks with exception handling
+    results = await asyncio.gather(*tasks, return_exceptions=True)
+    
+    # Log any exceptions that occurred
+    exceptions = [r for r in results if isinstance(r, Exception)]
+    if exceptions:
+        logger.warning(f"⚠️ {len(exceptions)} checks had errors (normal for high-concurrency operations)")
+    
+    success_count = len([r for r in results if not isinstance(r, Exception)])
+    logger.info(f"🎯 ULTRA-CONCURRENT PROCESSING COMPLETE: {success_count}/{len(urls)} successful")
 
 async def process_urls_unlimited(urls, output_file, min_delay, max_delay, progress_callback):
     """🚀 UNLIMITED processing with bulletproof accuracy"""
