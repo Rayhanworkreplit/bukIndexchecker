@@ -1,0 +1,41 @@
+Build a **high-performance bulk Google index checker** on Replit that dramatically speeds up checks while preserving accuracy—no external APIs. The app must:
+
+1. **Browser Pool & Concurrency**  
+   -  Launch a single Playwright Chromium instance at startup, then create a pool of **up to 8 concurrent pages** using an `asyncio.Semaphore(8)`.  
+   -  Reuse contexts for groups of URLs sharing the same UA or locale to avoid repeated context creation.  
+
+2. **Adaptive Delay & Rate Control**  
+   -  Replace fixed 8–15 s sleeps with adaptive backoff:  
+     – **2–5 s** delay on successful indexed hits  
+     – **10–15 s** on “not indexed” or CAPTCHA signals  
+   -  Pre-click and cache consent cookies once per context to skip dialogs thereafter.  
+
+3. **Selective Fallback**  
+   -  Integrate a lightweight `requests + BeautifulSoup` check for domains you control (configurable via a whitelist).  
+   -  Only invoke Playwright for unknown or failed fallback URLs—minimizing browser usage.  
+
+4. **Resource Optimization**  
+   -  Block images, CSS, fonts, and third-party scripts via `context.route(...)` to reduce page load time.  
+   -  Use `page.goto(..., wait_until='networkidle')` for faster HTML retrieval.  
+
+5. **Batch Processing & Sharding**  
+   -  Accept command-line args for `--infile`, `--outfile`, `--concurrency`, `--min_delay`, `--max_delay`.  
+   -  Automatically shard large URL lists across multiple processes on multi-CPU Replit Pro instances.  
+
+6. **Proxy Support**  
+   -  Allow optional proxy rotation per context via environment variable config.  
+
+7. **Live Streaming & Reporting**  
+   -  Stream CSV writes after each row.  
+   -  Update frontend progress pane via WebSocket or SSE with real-time progress, ETA, and rate stats.  
+
+8. **Error Handling & Maintenance**  
+   -  Log network errors, timeouts, selector misses, and fallback usages.  
+   -  Expose an admin JSON endpoint to adjust UA list, selectors, and delays on the fly.  
+
+9. **Setup & Deployment**  
+   -  `requirements.txt` with `playwright`, `beautifulsoup4`, `lxml`, `fastapi`, `uvicorn`.  
+   -  Post-install script to run `playwright install chromium`.  
+   -  One-click “Deploy” with Replit Deployments, secrets for proxies or basic auth, and a shareable URL.
+
+**Goal:** Cut per-URL check time by **70–90%** through concurrency, pooling, and fallbacks, while maintaining near-100% accuracy and no external indexing APIs.

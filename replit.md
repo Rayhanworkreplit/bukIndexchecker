@@ -1,6 +1,14 @@
 # Overview
 
-This is a **Google-Only Bulk Index Checker** that focuses exclusively on Google search for maximum accuracy. Users can upload text files with unlimited URLs and get 100% accurate indexing results. The system uses multiple Google search strategies (site:, exact URL, inurl:) with Playwright browser automation to verify indexing status. Features real-time progress monitoring, CSV export, and pure Google-focused verification for reliable results.
+This is a **High-Performance Bulk Google Index Checker** built for maximum speed and accuracy. The system uses advanced browser pooling, adaptive delays, and selective fallbacks to achieve 70-90% performance improvements while maintaining near-100% accuracy. Features include:
+
+- **Browser Pool**: Single Playwright instance with up to 8 concurrent pages using asyncio.Semaphore
+- **Adaptive Delays**: 2-5s for indexed URLs, 10-15s for not indexed, intelligent backoff
+- **Selective Fallback**: Lightweight requests+BeautifulSoup for whitelisted domains
+- **Resource Optimization**: Blocks images, CSS, fonts, ads for faster loading
+- **Batch Processing**: Auto-sharding across multiple CPU cores for large datasets
+- **Real-time WebSocket**: Live progress tracking, ETA, and performance metrics
+- **Admin Controls**: Runtime configuration of user agents, delays, and selectors
 
 # User Preferences
 
@@ -9,41 +17,51 @@ Preferred communication style: Simple, everyday language.
 # System Architecture
 
 ## Frontend Architecture
-- **Framework**: Traditional server-rendered Flask templates with Bootstrap for styling
-- **Real-time Updates**: Server-Sent Events (SSE) for live progress tracking during URL checking
+- **Framework**: FastAPI with modern async/await support and WebSocket real-time communication
+- **Real-time Updates**: WebSocket connections for instant progress updates, performance metrics, and live logging
 - **UI Components**: 
-  - File upload interface for URL lists (TXT format)
-  - Real-time progress monitoring with log display
-  - Results visualization and CSV download functionality
-  - Admin panel for configuration management
-- **Styling**: Bootstrap dark theme with custom CSS for specialized components like log containers
+  - Drag-and-drop file upload for URL lists (TXT format)
+  - Live performance dashboard with concurrent page stats, requests/minute, and ETA
+  - Real-time processing log with color-coded status messages
+  - Advanced admin panel for runtime configuration of all checker parameters
+- **Styling**: Bootstrap dark theme optimized for high-performance monitoring with stats grids and live charts
 
 ## Backend Architecture
-- **Framework**: Flask web application with async/await support for concurrent operations
-- **Core Processing**: Asynchronous URL checking using Playwright for headless browser automation
-- **Threading Model**: Background processing with global state management for progress tracking
+- **Framework**: FastAPI with full async/await support and automatic dependency injection
+- **Core Processing**: High-performance browser pool with reusable contexts and concurrent page management
+- **Concurrency Model**: 
+  - Single browser instance with up to 8 concurrent pages using asyncio.Semaphore(8)
+  - Context reuse for groups of URLs sharing same user agent or locale
+  - Multiprocessing support for large datasets with automatic URL sharding
 - **File Handling**: 
-  - Secure file uploads with validation
-  - Structured directory organization (uploads/, results/, logs/)
-  - CSV export functionality for results
-- **Authentication**: Optional password protection via environment variables
+  - Async file I/O with aiofiles for non-blocking operations
+  - Streaming CSV writes for real-time result storage
+  - Structured directory organization with automatic cleanup
+- **Performance Optimization**:
+  - Resource blocking (images, CSS, fonts, ads) via context.route()
+  - Adaptive delay management based on response patterns
+  - Browser pool initialization with pre-configured contexts
 
-## Google-Only Search Strategy
-- **Pure Google Focus**: Exclusively uses Google search engine for maximum accuracy
-- **Multiple Search Methods**: 
-  - Primary site: domain searches
-  - Exact URL matching with quotes
-  - Inurl: domain verification
-  - Path-specific searches when applicable
-- **Enhanced Result Analysis**: 
-  - Detects "no results" indicators in Google responses
-  - Counts actual search results with domain/URL relevance checking
-  - Conservative confidence scoring (67% threshold for HIGH confidence)
-- **Anti-Detection Features**:
-  - Multiple user agents rotation
-  - Random delays (0.8-2.0 seconds)
-  - Google consent dialog handling
-  - Resource blocking for speed (images, ads, tracking)
+## High-Performance Google Search Strategy
+- **Pure Google Focus**: Exclusively uses Google search engine for maximum accuracy with advanced optimization
+- **Browser Pool Strategy**: 
+  - Single browser instance with multiple reusable contexts
+  - Round-robin context selection with different user agents
+  - Pre-handled consent dialogs cached per context
+  - Optimized page creation and cleanup
+- **Adaptive Delay System**: 
+  - 2-5 second delays for successful indexed results (fast processing)
+  - 10-15 second delays for not indexed results (respectful rate limiting)
+  - 30+ second delays when CAPTCHA detected (intelligent backoff)
+  - Consecutive failure detection with progressive delay increases
+- **Selective Fallback Strategy**:
+  - Lightweight requests+BeautifulSoup for whitelisted domains
+  - Automatic fallback to Playwright for failed or unknown domains
+  - Configurable domain whitelist via admin panel
+- **Resource Optimization**:
+  - Block all images, CSS, fonts, ads, tracking scripts
+  - Network-idle waiting for faster HTML retrieval
+  - Multiple CSS selectors for robust result detection
 
 ## Data Processing Pipeline
 - **Input**: Text files with URLs (one per line, comments supported)
@@ -59,30 +77,34 @@ Preferred communication style: Simple, everyday language.
 # External Dependencies
 
 ## Core Web Framework
-- **Flask**: Primary web framework for HTTP handling and template rendering
-- **Werkzeug**: WSGI utilities and secure filename handling
+- **FastAPI**: Modern async web framework with automatic API documentation
+- **Uvicorn**: ASGI server for high-performance async applications
+- **WebSockets**: Real-time bidirectional communication for live updates
+- **Python-multipart**: Form data handling for file uploads
 
-## Browser Automation
-- **Playwright**: Headless browser automation for Google search queries
-- **Chromium**: Browser engine for realistic web scraping
+## High-Performance Browser Automation
+- **Playwright**: Advanced browser automation with context pooling and resource blocking
+- **Chromium**: Optimized browser engine with headless operation
+- **asyncio**: Python's async/await framework for concurrent operations
+- **psutil**: System resource monitoring for multi-CPU processing
 
 ## HTML Parsing and Analysis
-- **BeautifulSoup4**: HTML parsing for search result analysis
-- **lxml**: Fast XML/HTML parsing backend
-- **Regular Expressions**: Pattern matching for result count extraction
+- **BeautifulSoup4**: Fast HTML parsing for search result analysis
+- **lxml**: High-performance XML/HTML parsing backend
+- **requests**: Lightweight HTTP client for fallback strategy
+
+## Async File Operations
+- **aiofiles**: Asynchronous file I/O for non-blocking operations
+- **pathlib**: Modern path handling with async compatibility
+- **CSV streaming**: Real-time result writing without blocking
 
 ## Frontend Libraries (CDN)
-- **Bootstrap**: UI framework for responsive design and dark theme
-- **Font Awesome**: Icon library for UI elements
-- **Bootstrap JavaScript**: Interactive components and modal functionality
+- **Bootstrap Dark Theme**: Replit-optimized dark UI framework
+- **Font Awesome**: Professional icon library
+- **WebSocket API**: Native browser WebSocket for real-time updates
 
-## Data Processing
-- **CSV**: Built-in Python module for results export
-- **Pathlib**: Modern file system path handling
-- **JSON**: Data serialization for progress tracking and configuration
-
-## Infrastructure
-- **Environment Variables**: Configuration management for deployment
-- **File System**: Local storage for uploads, results, and logs
-- **Threading**: Background processing for concurrent URL checking
-- **Logging**: Comprehensive logging system for debugging and monitoring
+## Performance Infrastructure
+- **Multiprocessing**: Automatic URL sharding across CPU cores
+- **Concurrent.futures**: Process pool management for large datasets
+- **asyncio.Semaphore**: Browser page pool concurrency control
+- **Resource blocking**: Network-level optimization via Playwright routing

@@ -196,16 +196,25 @@ def start_check():
     # Start processing in background thread
     def run_checker():
         try:
-            add_log_message(f"🎯 GOOGLE-ONLY CHECKER: Starting accurate bulk check with {concurrency} workers (Google search only)...")
+            add_log_message(f"🚀 HIGH-PERFORMANCE CHECKER: Starting with {concurrency} concurrent pages, adaptive delays, and browser pooling...")
             
-            # Use accurate Google-only checker for correct results
-            import accurate_google_checker
-            accurate_google_checker.run_accurate_google_check(
-                uploaded_file,
-                output_file,
-                progress_callback=update_progress,
-                concurrency=min(concurrency, 5)  # Limit concurrency to avoid rate limiting
-            )
+            # Use high-performance checker with advanced features
+            import high_performance_checker
+            
+            # Create a sync wrapper for the async function
+            def sync_progress_callback(current, total, url, result, stats):
+                update_progress(current, total, url)
+                
+            asyncio.run(high_performance_checker.run_high_performance_check(
+                input_file=uploaded_file,
+                output_file=output_file,
+                concurrency=min(concurrency, 8),  # Limit to reasonable max
+                min_delay=min_delay,
+                max_delay=max_delay,
+                whitelist_domains=[],
+                use_multiprocessing=False,
+                progress_callback=sync_progress_callback
+            ))
             processing_status['running'] = False
             add_log_message("Index check completed successfully!")
         except Exception as e:

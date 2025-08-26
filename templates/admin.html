@@ -3,65 +3,164 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin - Bulk Google Index Checker</title>
+    <title>Admin - High-Performance Google Index Checker</title>
     <link href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 </head>
 <body>
-    <nav class="navbar navbar-dark">
+    <nav class="navbar navbar-dark bg-dark">
         <div class="container">
-            <a class="navbar-brand" href="{{ url_for('index') }}">
-                <i class="fas fa-search me-2"></i>
-                Bulk Google Index Checker
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-rocket me-2"></i>
+                High-Performance Google Index Checker
             </a>
-            <a href="{{ url_for('index') }}" class="btn btn-outline-secondary btn-sm">
-                <i class="fas fa-arrow-left me-1"></i>Back to App
-            </a>
+            <div>
+                <a href="/" class="btn btn-outline-secondary btn-sm">
+                    <i class="fas fa-arrow-left me-1"></i>Back to Main
+                </a>
+            </div>
         </div>
     </nav>
 
     <div class="container mt-4">
         <div class="row">
-            <div class="col-lg-8 mx-auto">
+            <div class="col-md-8">
                 <div class="card">
                     <div class="card-header">
                         <h4 class="mb-0">
                             <i class="fas fa-cog me-2"></i>
-                            Configuration
+                            System Configuration
                         </h4>
                     </div>
                     <div class="card-body">
-                        <div class="row">
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">Default Min Delay</label>
-                                <input type="number" class="form-control" value="{{ config.default_min_delay }}" readonly>
+                        <form id="configForm">
+                            <div class="mb-4">
+                                <label for="userAgents" class="form-label">User Agents</label>
+                                <textarea class="form-control" id="userAgents" name="user_agents" rows="4" placeholder="One user agent per line">{{ '\n'.join(config.user_agents) }}</textarea>
+                                <div class="form-text">User agents for browser rotation</div>
                             </div>
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">Default Max Delay</label>
-                                <input type="number" class="form-control" value="{{ config.default_max_delay }}" readonly>
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">Max File Size</label>
-                                <input type="text" class="form-control" value="{{ config.max_file_size }}" readonly>
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">Supported Formats</label>
-                                <input type="text" class="form-control" value="{{ config.supported_formats|join(', ') }}" readonly>
-                            </div>
-                        </div>
 
-                        <div class="alert alert-info">
-                            <h6><i class="fas fa-info-circle me-1"></i>Environment Variables</h6>
-                            <p class="mb-2">Configure these in Replit Secrets:</p>
-                            <ul class="mb-0">
-                                <li><code>SESSION_SECRET</code> - Flask session secret key</li>
-                                <li><code>ACCESS_PASSWORD</code> - Optional password protection (leave empty to disable)</li>
-                            </ul>
-                        </div>
+                            <div class="mb-4">
+                                <label for="resultSelectors" class="form-label">Result Selectors</label>
+                                <textarea class="form-control" id="resultSelectors" name="result_selectors" rows="3" placeholder="One CSS selector per line">{{ '\n'.join(config.result_selectors) }}</textarea>
+                                <div class="form-text">CSS selectors for finding Google search results</div>
+                            </div>
 
-                        <div class="alert alert-warning">
-                            <h6><i class="fas fa-exclamation-triangle me-1"></i>Setup Required</h6>
-                            <p class="mb-0">Before first use, run in the Shell: <code>playwright install chromium</code></p>
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <h5>Success Delays (Indexed Results)</h5>
+                                    <div class="row">
+                                        <div class="col-6">
+                                            <label for="successDelayMin" class="form-label">Min (seconds)</label>
+                                            <input type="number" class="form-control" id="successDelayMin" name="success_delay_min" value="{{ config.adaptive_delays.success_min }}" step="0.1" min="0.5">
+                                        </div>
+                                        <div class="col-6">
+                                            <label for="successDelayMax" class="form-label">Max (seconds)</label>
+                                            <input type="number" class="form-control" id="successDelayMax" name="success_delay_max" value="{{ config.adaptive_delays.success_max }}" step="0.1" min="1">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <h5>Failure Delays (Not Indexed)</h5>
+                                    <div class="row">
+                                        <div class="col-6">
+                                            <label for="failureDelayMin" class="form-label">Min (seconds)</label>
+                                            <input type="number" class="form-control" id="failureDelayMin" name="failure_delay_min" value="{{ config.adaptive_delays.failure_min }}" step="0.1" min="1">
+                                        </div>
+                                        <div class="col-6">
+                                            <label for="failureDelayMax" class="form-label">Max (seconds)</label>
+                                            <input type="number" class="form-control" id="failureDelayMax" name="failure_delay_max" value="{{ config.adaptive_delays.failure_max }}" step="0.1" min="1">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row mb-4">
+                                <div class="col-md-4">
+                                    <label for="rateLimitDelay" class="form-label">Rate Limit Delay</label>
+                                    <input type="number" class="form-control" id="rateLimitDelay" name="rate_limit_delay" value="{{ config.adaptive_delays.rate_limit }}" step="1" min="10">
+                                    <div class="form-text">Delay when CAPTCHA detected</div>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="maxConcurrentPages" class="form-label">Max Concurrent Pages</label>
+                                    <input type="number" class="form-control" id="maxConcurrentPages" name="max_concurrent_pages" value="{{ config.max_concurrent_pages }}" min="1" max="20">
+                                    <div class="form-text">Browser pool size</div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-check mt-4">
+                                        <input type="checkbox" class="form-check-input" id="enableMultiprocessing" name="enable_multiprocessing" {{ 'checked' if config.enable_multiprocessing else '' }}>
+                                        <label class="form-check-label" for="enableMultiprocessing">
+                                            Enable Multiprocessing
+                                        </label>
+                                        <div class="form-text">Use multiple CPU cores</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="whitelistDomains" class="form-label">Whitelist Domains</label>
+                                <textarea class="form-control" id="whitelistDomains" name="whitelist_domains" rows="3" placeholder="One domain per line">{{ '\n'.join(config.whitelist_domains) }}</textarea>
+                                <div class="form-text">Domains that will use fast requests fallback</div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save me-1"></i>Update Configuration
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-info-circle me-2"></i>
+                            Configuration Info
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <h6>Adaptive Delays</h6>
+                        <p class="small">
+                            The system uses adaptive delays based on response types:
+                            <br><strong>Success:</strong> Faster delays for indexed URLs
+                            <br><strong>Failure:</strong> Slower delays for not indexed URLs
+                            <br><strong>Rate Limit:</strong> Long delay when CAPTCHA detected
+                        </p>
+
+                        <h6>Browser Pool</h6>
+                        <p class="small">
+                            Single browser instance with multiple reusable contexts and pages for maximum efficiency.
+                        </p>
+
+                        <h6>Fallback Strategy</h6>
+                        <p class="small">
+                            Whitelisted domains use lightweight requests before falling back to Playwright.
+                        </p>
+
+                        <h6>Multiprocessing</h6>
+                        <p class="small">
+                            Automatically shards large URL lists across CPU cores for maximum throughput.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card mt-3">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-chart-bar me-2"></i>
+                            Current Config
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="currentConfig">
+                            <div class="small">
+                                <strong>User Agents:</strong> {{ config.user_agents|length }}<br>
+                                <strong>Result Selectors:</strong> {{ config.result_selectors|length }}<br>
+                                <strong>Concurrent Pages:</strong> {{ config.max_concurrent_pages }}<br>
+                                <strong>Multiprocessing:</strong> {{ 'Enabled' if config.enable_multiprocessing else 'Disabled' }}<br>
+                                <strong>Whitelist Domains:</strong> {{ config.whitelist_domains|length }}
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -69,6 +168,56 @@
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.getElementById('configForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            
+            try {
+                const response = await fetch('/admin/config', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                
+                if (result.status === 'success') {
+                    alert('Configuration updated successfully!');
+                } else {
+                    throw new Error(result.detail || 'Configuration update failed');
+                }
+                
+            } catch (error) {
+                alert(`Failed to update configuration: ${error.message}`);
+            }
+        });
+
+        // Load current configuration on page load
+        async function loadCurrentConfig() {
+            try {
+                const response = await fetch('/admin/config');
+                const data = await response.json();
+                
+                // Update the current config display
+                const config = data.config;
+                document.getElementById('currentConfig').innerHTML = `
+                    <div class="small">
+                        <strong>User Agents:</strong> ${config.user_agents.length}<br>
+                        <strong>Result Selectors:</strong> ${config.result_selectors.length}<br>
+                        <strong>Concurrent Pages:</strong> ${config.max_concurrent_pages}<br>
+                        <strong>Multiprocessing:</strong> ${config.enable_multiprocessing ? 'Enabled' : 'Disabled'}<br>
+                        <strong>Whitelist Domains:</strong> ${config.whitelist_domains.length}
+                    </div>
+                `;
+                
+            } catch (error) {
+                console.error('Failed to load current config:', error);
+            }
+        }
+
+        loadCurrentConfig();
+    </script>
 </body>
 </html>
