@@ -50,28 +50,29 @@
                 <div class="card">
                     <div class="card-header">
                         <h4 class="mb-0">
-                            <i class="fas fa-play-circle me-2"></i>
-                            Index Check Control Panel
+                            <i class="fas fa-rocket me-2"></i>
+                            Ultra-High Performance Index Checker
                         </h4>
+                        <p class="text-muted small mb-0">500+ Search Strategies • Multi-Engine Verification • Bulletproof Accuracy</p>
                     </div>
                     <div class="card-body">
                         <form id="checkForm" class="row g-3 align-items-end">
                             <div class="col-md-2">
                                 <label for="minDelay" class="form-label">Min Delay (sec)</label>
-                                <input type="number" class="form-control" id="minDelay" name="min_delay" value="2" min="1" max="60">
+                                <input type="number" class="form-control" id="minDelay" name="min_delay" value="1" min="0.5" max="10" step="0.1">
                             </div>
                             <div class="col-md-2">
                                 <label for="maxDelay" class="form-label">Max Delay (sec)</label>
-                                <input type="number" class="form-control" id="maxDelay" name="max_delay" value="5" min="1" max="60">
+                                <input type="number" class="form-control" id="maxDelay" name="max_delay" value="2" min="1" max="10" step="0.1">
                             </div>
                             <div class="col-md-2">
-                                <label for="concurrency" class="form-label">Concurrency</label>
+                                <label for="concurrency" class="form-label">Ultra Concurrency</label>
                                 <select class="form-control" id="concurrency" name="concurrency">
-                                    <option value="4">4 workers</option>
-                                    <option value="6" selected>6 workers</option>
-                                    <option value="8">8 workers</option>
-                                    <option value="12">12 workers</option>
-                                    <option value="16">16 workers</option>
+                                    <option value="8">8 workers (Safe)</option>
+                                    <option value="15">15 workers (Fast)</option>
+                                    <option value="25" selected>25 workers (Ultra)</option>
+                                    <option value="35">35 workers (Maximum)</option>
+                                    <option value="50">50 workers (Extreme)</option>
                                 </select>
                             </div>
                             <div class="col-md-6">

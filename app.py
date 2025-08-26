@@ -172,10 +172,10 @@ def start_check():
     if not uploaded_file or not os.path.exists(uploaded_file):
         return jsonify({'error': 'No file uploaded'}), 400
     
-    # Get parameters
-    min_delay = int(request.form.get('min_delay', 2))
-    max_delay = int(request.form.get('max_delay', 5))
-    concurrency = int(request.form.get('concurrency', 6))
+    # Get parameters - MAXIMUM PERFORMANCE SETTINGS
+    min_delay = int(request.form.get('min_delay', 1))  # Ultra-fast delays
+    max_delay = int(request.form.get('max_delay', 2))  # Minimal delays for maximum throughput
+    concurrency = int(request.form.get('concurrency', 25))  # Ultra-high concurrency
     
     # Reset processing status
     processing_status.update({
@@ -196,7 +196,7 @@ def start_check():
     # Start processing in background thread
     def run_checker():
         try:
-            add_log_message(f"🚀 Starting UNLIMITED bulletproof index check with {concurrency} concurrent workers...")
+            add_log_message(f"🚀 ULTRA-HIGH PERFORMANCE: Starting bulletproof index check with {concurrency} concurrent workers + 500 search strategies...")
             asyncio.run(checker.run_bulk_with_progress_fast(
                 uploaded_file, 
                 output_file, 
