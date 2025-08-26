@@ -715,12 +715,17 @@ async def process_urls_concurrent(urls, output_file, min_delay, max_delay, progr
     async def check_url_with_pool(url, index):
         nonlocal completed
         
+        if browser_pool is None:
+            raise RuntimeError("Browser pool is not initialized")
+            
         async with browser_pool.semaphore:
             # Update progress - starting
             if progress_callback:
                 progress_callback(completed, len(urls), url)
             
             # Get context from pool
+            if browser_pool is None:
+                raise RuntimeError("Browser pool is not initialized")
             context = await browser_pool.get_context()
             
             try:
