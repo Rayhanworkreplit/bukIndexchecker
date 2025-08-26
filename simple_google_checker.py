@@ -91,6 +91,19 @@ class SimpleGoogleChecker:
                 search_url = f"https://www.google.com/search?q={quote_plus(query)}&num=20&hl=en"
                 
                 response = self.session.get(search_url, timeout=15)
+                
+                # Handle rate limiting - if we get 429, this strategy fails but don't raise error
+                if response.status_code == 429:
+                    logger.debug(f"Rate limited for strategy: {query}")
+                    search_details.append({
+                        'strategy': query,
+                        'indexed': False,
+                        'result_count': 0,
+                        'rate_limited': True
+                    })
+                    time.sleep(random.uniform(3.0, 6.0))  # Longer delay on rate limit
+                    continue
+                
                 response.raise_for_status()
                 
                 # Parse response
@@ -154,9 +167,15 @@ class SimpleGoogleChecker:
         
         # Special case: if primary site: search is positive with good results, trust it
         primary_result = next((s for s in search_details if s['strategy'].startswith('site:')), None)
-        if primary_result and primary_result['indexed'] and primary_result['result_count'] >= 3:
+        if primary_result and primary_result['indexed'] and primary_result['result_count'] >= 1:
             indexed = True
             confidence = "HIGH"
+        
+        # If all strategies failed due to rate limiting, mark as unknown
+        rate_limited_count = sum(1 for s in search_details if s.get('rate_limited', False))
+        if rate_limited_count == total_searches:
+            indexed = False
+            confidence = "UNKNOWN"
         
         return {
             "url": url,

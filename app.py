@@ -198,13 +198,13 @@ def start_check():
         try:
             add_log_message(f"🎯 GOOGLE-ONLY CHECKER: Starting accurate bulk check with {concurrency} workers (Google search only)...")
             
-            # Use simple Google-only checker for maximum compatibility
-            import simple_google_checker
-            simple_google_checker.run_simple_google_bulk_check(
+            # Use accurate Google-only checker for correct results
+            import accurate_google_checker
+            accurate_google_checker.run_accurate_google_check(
                 uploaded_file,
                 output_file,
                 progress_callback=update_progress,
-                concurrency=concurrency
+                concurrency=min(concurrency, 5)  # Limit concurrency to avoid rate limiting
             )
             processing_status['running'] = False
             add_log_message("Index check completed successfully!")

@@ -66,12 +66,11 @@
                                 <input type="number" class="form-control" id="maxDelay" name="max_delay" value="2" min="1" max="10" step="0.1">
                             </div>
                             <div class="col-md-2">
-                                <label for="concurrency" class="form-label">Google Workers</label>
+                                <label for="concurrency" class="form-label">Workers</label>
                                 <select class="form-control" id="concurrency" name="concurrency">
-                                    <option value="10">10 workers (Safe)</option>
-                                    <option value="15">15 workers (Balanced)</option>
-                                    <option value="20" selected>20 workers (Fast)</option>
-                                    <option value="25">25 workers (Maximum)</option>
+                                    <option value="1">1 worker (Safe)</option>
+                                    <option value="3">3 workers (Balanced)</option>
+                                    <option value="5" selected>5 workers (Fast)</option>
                                 </select>
                             </div>
                             <div class="col-md-6">
